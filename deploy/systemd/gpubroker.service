@@ -1,0 +1,16 @@
+[Unit]
+Description=gpubroker GPU resource broker
+After=network.target
+
+[Service]
+Type=simple
+# Edit the user to match your deployment.
+User=%i
+Environment=GPUBROKER_LISTEN_HOST=127.0.0.1
+Environment=GPUBROKER_LISTEN_PORT=9901
+ExecStart=/usr/local/bin/gpubroker-daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
